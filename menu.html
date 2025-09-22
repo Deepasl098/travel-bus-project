@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+  <title>Menu - Deepa’s Travel Bus</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <a href="index.html">Home</a>
+    <a href="ticket.html">Ticket</a>
+    <a href="menu.html" class="active">Menu</a>
+    <a href="help.html">Help</a>
+  </nav>
+
+  <header>
+    <h1>🍽️ Restaurant Menu</h1>
+    <p>Click on a dish to order it instantly.</p>
+  </header>
+
+  <main class="container">
+    <!-- Starters -->
+    <section class="card">
+      <h2>Starters</h2>
+      <button onclick="orderFood('Masala Papad')">Masala Papad - ₹40</button><br />
+      <button onclick="orderFood('Veg Pakora')">Veg Pakora - ₹60</button><br />
+      <button onclick="orderFood('Pani Puri')">Pani Puri - ₹50</button><br />
+      <button onclick="orderFood('Bhel Puri')">Bhel Puri - ₹45</button>
+    </section>
+
+    <!-- Main Course -->
+    <section class="card">
+      <h2>Main Course</h2>
+      <button onclick="orderFood('Veg Thali')">Veg Thali - ₹120</button><br />
+      <button onclick="orderFood('Paneer Butter Masala with Naan')">Paneer Butter Masala with Naan - ₹150</button><br />
+      <button onclick="orderFood('Veg Biryani')">Veg Biryani - ₹130</button><br />
+      <button onclick="orderFood('Curd Rice')">Curd Rice - ₹90</button>
+    </section>
+
+    <!-- Chats & Snacks -->
+    <section class="card">
+      <h2>Chats & Snacks</h2>
+      <button onclick="orderFood('Sev Puri')">Sev Puri - ₹40</button><br />
+      <button onclick="orderFood('Dahi Puri')">Dahi Puri - ₹50</button><br />
+      <button onclick="orderFood('Masala Dosa')">Masala Dosa - ₹80</button><br />
+      <button onclick="orderFood('Idli Vada')">Idli Vada - ₹70</button>
+    </section>
+
+    <!-- Beverages -->
+    <section class="card">
+      <h2>Beverages</h2>
+      <button onclick="orderFood('Tea')">Tea - ₹20</button><br />
+      <button onclick="orderFood('Coffee')">Coffee - ₹25</button><br />
+      <button onclick="orderFood('Lassi')">Lassi - ₹40</button><br />
+      <button onclick="orderFood('Soft Drink')">Soft Drink - ₹30</button>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Deepa’s Travel Bus</p>
+  </footer>
+
+  <script>
+    function orderFood(item) {
+      // store last order in localStorage
+      localStorage.setItem("lastOrder", item);
+      // redirect to confirmation page
+      window.location.href = "order-confirm.html";
+    }
+  </script>
+</body>
+</html>

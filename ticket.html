@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book a Ticket</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #ffecd2, #fcb69f);
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Navbar */
+    nav {
+      background: #0056b3;
+      padding: 12px 0;
+      text-align: center;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 20px;
+      font-size: 18px;
+      font-weight: bold;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: #ffcc00;
+    }
+
+    /* Ticket box */
+    .container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: calc(100vh - 60px);
+    }
+
+    .ticket-box {
+      background: #fff;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0px 4px 12px rgba(0,0,0,0.2);
+      text-align: center;
+      width: 350px;
+    }
+
+    h1 {
+      color: #d35400;
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      margin: 10px 0 5px;
+      font-weight: bold;
+      color: #2c3e50;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 8px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+
+    .btn {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+      margin: 5px 0;
+      width: 100%;
+    }
+
+    .btn-book {
+      background-color: #27ae60;
+      color: white;
+    }
+
+    .btn-cancel {
+      background-color: #e74c3c;
+      color: white;
+    }
+
+    .btn:hover {
+      opacity: 0.9;
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="ticket.html">Ticket</a>
+    <a href="menu.html">Menu</a>
+    <a href="help.html">Help</a>
+  </nav>
+
+  <!-- Ticket booking box -->
+  <div class="container">
+    <div class="ticket-box">
+      <h1>🎟️ Book a Ticket</h1>
+      <form id="ticketForm">
+        <label for="name">Your Name:</label>
+        <input type="text" id="name" required>
+
+        <label for="destination">Select Destination:</label>
+        <select id="destination">
+          <option value="Goa">Goa</option>
+          <option value="Delhi">Delhi</option>
+          <option value="Mumbai">Mumbai</option>
+          <option value="Chennai">Chennai</option>
+        </select>
+
+        <button type="submit" class="btn btn-book">✅ Book Ticket</button>
+        <button type="button" class="btn btn-cancel" onclick="cancelTicket()">❌ Cancel Ticket</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById("ticketForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      let name = document.getElementById("name").value;
+      let destination = document.getElementById("destination").value;
+      localStorage.setItem("ticketName", name);
+      localStorage.setItem("ticketDestination", destination);
+      window.location.href = "ticket-confirm.html";
+    });
+
+    function cancelTicket() {
+      localStorage.removeItem("ticketName");
+      localStorage.removeItem("ticketDestination");
+      alert("❌ Your ticket has been cancelled.");
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+  <title>Order Confirmation - Deepa’s Travel Bus</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    #orderMessage {
+      font-size: 20px;
+      color: green;
+      font-weight: bold;
+      text-align: center;
+      margin: 20px 0;
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <a href="index.html">Home</a>
+    <a href="ticket.html">Ticket</a>
+    <a href="menu.html">Menu</a>
+    <a href="help.html">Help</a>
+  </nav>
+
+  <header>
+    <h1>✅ Order Confirmation</h1>
+  </header>
+
+  <main class="container card">
+    <h2 id="orderMessage"></h2>
+    <a href="menu.html"><button>🍴 Order More</button></a>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Deepa’s Travel Bus</p>
+  </footer>
+
+  <script>
+    // Get the last ordered item from localStorage
+    const order = localStorage.getItem("lastOrder");
+
+    if (order) {
+      document.getElementById("orderMessage").textContent =
+        `🎉 Thank you! Your order for "${order}" is confirmed. ✅`;
+    } else {
+      document.getElementById("orderMessage").textContent =
+        "⚠️ No order found. Please go back to the menu.";
+    }
+  </script>
+</body>
+</html>

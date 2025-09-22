@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Help - Deepa’s Travel Bus</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <a href="index.html">Home</a>
+    <a href="ticket.html">Ticket</a>
+    <a href="menu.html">Menu</a>
+    <a href="help.html" class="active">Help</a>
+  </nav>
+
+  <header>
+    <h1>❓ Help & Support</h1>
+    <p>We are here to assist you with your travel journey</p>
+  </header>
+
+  <main class="container">
+    <!-- FAQ Section -->
+    <section class="card">
+      <h2>Frequently Asked Questions</h2>
+      <ul>
+        <li><strong>Q:</strong> How many seats are available?<br>
+            <strong>A:</strong> We have 20 seats per trip.</li>
+        <li><strong>Q:</strong> How can I cancel a ticket?<br>
+            <strong>A:</strong> Go to the Ticket page → Cancel Ticket option.</li>
+        <li><strong>Q:</strong> Do you provide food on the trip?<br>
+            <strong>A:</strong> Yes, check our Menu page for delicious food & snacks.</li>
+        <li><strong>Q:</strong> How can I contact support?<br>
+            <strong>A:</strong> Use the contact form below.</li>
+      </ul>
+    </section>
+
+    <!-- Contact Form -->
+    <section class="card">
+      <h2>Contact Us</h2>
+      <form id="contactForm">
+        <label for="name">Your Name:</label>
+        <input type="text" id="name" required />
+
+        <label for="email">Your Email:</label>
+        <input type="email" id="email" required />
+
+        <label for="message">Message:</label>
+        <textarea id="message" rows="4" required></textarea>
+
+        <button type="submit">Send Message</button>
+      </form>
+      <p id="contactMsg" class="success"></p>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Deepa’s Travel Bus</p>
+  </footer>
+
+  <script>
+    // Handle contact form submission
+    document.getElementById("contactForm").addEventListener("submit", function(event) {
+      event.preventDefault();
+      document.getElementById("contactMsg").textContent =
+        "✅ Thank you! Your message has been sent. We’ll reply soon.";
+      this.reset();
+    });
+  </script>
+</body>
+</html>
